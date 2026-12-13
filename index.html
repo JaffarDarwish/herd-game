@@ -365,7 +365,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const rid=n=>{let s='';const a='abcdefghijkmnpqrstuvwxyz23456789';const r=crypto.getRandomValues(new Uint8Array(n));for(const x of r)s+=a[x%a.length];return s};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const clip=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n);
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const LSP=new URLSearchParams(location.search).get('p')||'';
+const LS={get(k,d){k+=LSP;try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){k+=LSP;try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){k+=LSP;try{localStorage.removeItem(k)}catch{}}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const toArNum=n=>String(n);
 
