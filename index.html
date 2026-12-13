@@ -73,6 +73,7 @@ h1,h2,h3,p{margin:0}
 .btn{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:3px solid var(--line);border-radius:18px;background:var(--sun);font-weight:800;font-size:20px;box-shadow:0 5px 0 var(--line);cursor:pointer;padding:8px 16px;transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
 .btn.w{background:#fff}.btn.p{background:var(--pink);color:#fff}.btn.g{background:#7be08a}
+.btn{color:var(--ink);text-decoration:none}.btn.p{color:#fff}
 .btn.sm{min-height:46px;font-size:17px;border-radius:14px;box-shadow:0 4px 0 var(--line)}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .btn svg{width:28px;height:28px}
@@ -619,7 +620,7 @@ function editAnswer(){if(!myAns)return;const k=myAns.k;send({t:'unans',k});myAns
 function leave(silent){
  try{client&&client.end(true)}catch{}client=null;
  if(isHost()&&!silent){}
- sess=null;LS.del('herd-sess');LS.del('herd-host');S=null;H=null;net='off';
+ sess=null;LS.del('herd-sess');LS.del('herd-host');S=null;H=null;net='off';try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}
  const b=$('#ban');b&&b.remove();
  if(!silent){view='home';render()}
 }
