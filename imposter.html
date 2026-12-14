@@ -233,6 +233,32 @@ h1,h2,h3,p{margin:0}
 .track i.f{background:#2fbf4a;border-color:#1f8f36}.br .gain{color:#1f8f36}
 .answers.anim .ans{animation:pop .35s both}
 </style>
+<style>
+/* shared: link buttons + large screens */
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links .btn{flex:1 1 0;min-width:150px}
+.btn svg.i{width:22px;height:22px;flex:none}
+.btn.back{width:auto;margin:0 auto;padding:6px 26px}
+.rules{text-align:center}
+.rules summary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:2.5px solid var(--line);border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:17px}
+.rules[open] summary{background:var(--line)}
+.rules ol{text-align:start}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--line)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}.rules summary:hover{background:rgba(255,255,255,.26)}}
+@media (min-width:900px){
+ body{background-image:radial-gradient(rgba(255,255,255,.08) 7px,transparent 8px);background-size:72px 72px;background-attachment:fixed}
+ body[data-v=home] .wrap{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;min-height:100vh;padding:40px}
+ body[data-v=home] .hero{margin:0;height:min(80vh,660px);border:4px solid var(--line);border-radius:40px;box-shadow:0 12px 0 var(--line)}
+ body[data-v=home] .hero h1{font-size:78px;top:44px}
+ body[data-v=home] .hero p{top:150px;font-size:20px}
+ body[data-v=home] .home{padding:0;max-width:460px;width:100%;justify-self:center}
+ body:not([data-v=home]) .wrap{max-width:860px;padding-top:14px}
+ body[data-v=game-lobby] .wrap>.stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+ body[data-v=game-lobby] .wrap>.stack>:nth-child(1){grid-column:1;grid-row:1}
+ body[data-v=game-lobby] .wrap>.stack>:nth-child(2){grid-column:2;grid-row:1/span 2}
+ body[data-v=game-lobby] .wrap>.stack>:nth-child(3){grid-column:1;grid-row:2}
+ body:not([data-v=home]) .qcard h2{font-size:44px}
+}
+</style>
 <div class="wrap" id="app"><p class="center" style="color:#fff;margin-top:30vh">جاري التحميل…</p></div>
 <div id="layer"></div>
 <script src="mqtt.min.js"></script>
@@ -508,6 +534,7 @@ function topbar(){const code=sess?.code;return `<div class="top"><a class="brand
  <button class="ib" id="snd" aria-label="الصوت">${muted?ICON.mute:ICON.snd}</button><button class="ib" id="menu" aria-label="القائمة">${ICON.menu}</button></div>`}
 function bindTop(){const s=$('#snd');s&&(s.onclick=()=>{muted=!muted;LS.set('herd-mute',muted);s.innerHTML=muted?ICON.mute:ICON.snd;if(!muted)blip()});const m=$('#menu');m&&(m.onclick=openMenu)}
 function render(force){
+ try{document.body.dataset.v=view==='game'&&S?'game-'+S.phase:view}catch{}
  const key=view+'|'+(view==='game'&&S?(inGame()?'in':'out')+'|'+(isHost()?'h':'p')+'|'+S.phase+'|'+S.round+'|'+S.gid+(S.phase==='ans'?'|'+((myAns&&myAns.k===rk(S))?'a':'n'):'')+(S.phase==='vote'?'|'+((myVote&&myVote.k===rk(S))?myVote.v:'n'):''):'');
  const fresh=force||key!==lastKey;lastKey=key;
  if(view==='home')return home();if(view==='join')return joinView();if(view==='connecting')return connecting();
@@ -526,7 +553,7 @@ function home(){
   <div><div class="lbl" style="color:#fff">اسمك</div><input class="inp" id="nm" maxlength="16" placeholder="اكتب اسمك" value="${esc(me.name)}" autocomplete="off" enterkeyhint="done"></div>
   <button class="btn" id="create"><svg viewBox="0 0 100 100"><use href="#sus"/></svg>سوِّ غرفة جديدة</button>
   <button class="btn w" id="join">ادخل غرفة برقمها</button>
-  <div class="center"><a class="link" href="./">كل الألعاب</a></div>
+  <div class="links"><a class="btn w sm" href="./"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor"/></svg>كل الألعاب</a></div>
   <details class="rules"><summary>طريقة اللعب</summary><ol>
    <li>كل جولة يطلع للكل نفس السؤال، إلا واحد يطلع له سؤال <b>قريب بس غير</b>. وهو ما يدري إنه الإمبوستر.</li>
    <li>كل واحد يكتب جوابه بالسر.</li>
@@ -544,7 +571,7 @@ function home(){
 function joinView(){
  app.innerHTML=`${topbar()}<div class="stack fade" style="margin-top:20px"><div class="card stack"><h2 style="font-size:26px;font-weight:800">رقم الغرفة</h2><p class="muted">اطلب الرقم من صاحب الغرفة. أربعة أرقام.</p>
  <input class="inp" id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="مثلاً 4821" style="text-align:center;font-size:34px;letter-spacing:10px;direction:ltr" value="${viewArg2&&/^\d{4}$/.test(viewArg2)?viewArg2:''}">
- <button class="btn" id="go">ادخل</button></div><div class="center"><button class="link" id="back">رجوع</button></div></div>`;
+ <button class="btn" id="go">ادخل</button></div><button class="btn w sm back" id="back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>رجوع</button></div>`;
  bindTop();const ci=$('#code');setTimeout(()=>ci.focus(),50);
  const go=()=>{const v=ci.value;if(v.length!==4){toast('الرقم لازم يكون 4 أرقام');return}joinRoom(v)};
  ci.oninput=()=>{ci.value=ci.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').slice(0,4);if(ci.value.length===4)go()};

@@ -192,6 +192,32 @@ h1,h2,h3,p{margin:0}
 .x{background:none;border:0;width:44px;height:44px;cursor:pointer;font-size:24px;font-weight:800;color:var(--mute)}
 </style>
 
+<style>
+/* shared: link buttons + large screens */
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links .btn{flex:1 1 0;min-width:150px}
+.btn svg.i{width:22px;height:22px;flex:none}
+.btn.back{width:auto;margin:0 auto;padding:6px 26px}
+.rules{text-align:center}
+.rules summary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:2.5px solid var(--line);border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:17px}
+.rules[open] summary{background:var(--line)}
+.rules ol{text-align:start}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--line)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}.rules summary:hover{background:rgba(255,255,255,.26)}}
+@media (min-width:900px){
+ body{background-image:radial-gradient(rgba(255,255,255,.08) 7px,transparent 8px);background-size:72px 72px;background-attachment:fixed}
+ body[data-v=home] .wrap{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;min-height:100vh;padding:40px}
+ body[data-v=home] .hero{margin:0;height:min(80vh,660px);border:4px solid var(--line);border-radius:40px;box-shadow:0 12px 0 var(--line)}
+ body[data-v=home] .hero h1{font-size:78px;top:44px}
+ body[data-v=home] .hero p{top:150px;font-size:20px}
+ body[data-v=home] .home{padding:0;max-width:460px;width:100%;justify-self:center}
+ body:not([data-v=home]) .wrap{max-width:860px;padding-top:14px}
+ body[data-v=game-lobby] .wrap>.stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+ body[data-v=game-lobby] .wrap>.stack>:nth-child(1){grid-column:1;grid-row:1}
+ body[data-v=game-lobby] .wrap>.stack>:nth-child(2){grid-column:2;grid-row:1/span 2}
+ body[data-v=game-lobby] .wrap>.stack>:nth-child(3){grid-column:1;grid-row:2}
+ body:not([data-v=home]) .qcard h2{font-size:44px}
+}
+</style>
 <div class="wrap" id="app">
  <div class="hero">
   <h1>عقلية القطيع</h1>
@@ -647,6 +673,7 @@ function topbar(extra){
 function bindTop(){const s=$('#snd');s&&(s.onclick=()=>{muted=!muted;LS.set('herd-mute',muted);s.innerHTML=muted?ICON.mute:ICON.snd;if(!muted)blip()});const m=$('#menu');m&&(m.onclick=openMenu)}
 
 function render(force){
+ try{document.body.dataset.v=view==='game'&&S?'game-'+S.phase:view}catch{}
  const key=view+'|'+(view==='game'&&S?(inGame()?'in':'out')+'|'+(isHost()?'h':'p')+'|'+S.phase+'|'+S.round+'|'+S.qi+'|'+S.gid+(S.phase==='q'?'|'+((myAns&&myAns.k===ansKey(S))?'a':'n'):''):'')+(view==='local'&&L?L.phase+L.round:'');
  const fresh=force||key!==lastKey;lastKey=key;
  if(view==='home')return home();
@@ -664,7 +691,7 @@ function home(){
   <div><div class="lbl" style="color:#fff">اسمك</div><input class="inp" id="nm" maxlength="16" placeholder="اكتب اسمك" value="${esc(me.name)}" autocomplete="off" enterkeyhint="done"></div>
   <button class="btn" id="create">${cowHead()}سوِّ غرفة جديدة</button>
   <button class="btn w" id="join">ادخل غرفة برقمها</button>
-  <div class="center"><button class="link" id="local">${hasL?'كمّل لعبة الجوال الواحد':'ما عندكم نت؟ العبوا بجوال واحد'}</button><br><a class="link" href="./">كل الألعاب</a></div>
+  <div class="links"><button class="btn w sm" id="local"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="18" r="1.4" fill="currentColor"/></svg>${hasL?'كمّل لعبة الجوال الواحد':'العبوا بجوال واحد'}</button><a class="btn w sm" href="./"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor"/></svg>كل الألعاب</a></div>
   <details class="rules"><summary>طريقة اللعب</summary><ol>
    <li>يطلع سؤال، وكل واحد يكتب جوابه بجواله بالسر.</li>
    <li>الهدف إنك تجاوب <b>مثل الأغلبية</b>، مو الجواب الصح.</li>
@@ -688,7 +715,7 @@ function joinView(){
   <div class="card stack"><h2 style="font-size:26px;font-weight:800">رقم الغرفة</h2><p class="muted">اطلب الرقم من اللي سوّى الغرفة. أربعة أرقام.</p>
   <input class="inp" id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="مثلاً 4821" style="text-align:center;font-size:34px;letter-spacing:10px;direction:ltr" value="${/^\d{4}$/.test(pre)?pre:''}">
   <button class="btn" id="go">ادخل</button></div>
-  <div class="center"><button class="link" id="back">رجوع</button></div></div>`;
+  <button class="btn w sm back" id="back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>رجوع</button></div>`;
  bindTop();
  const ci=$('#code');setTimeout(()=>ci.focus(),50);
  ci.oninput=()=>{ci.value=ci.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').slice(0,4);if(ci.value.length===4)go()};
@@ -839,7 +866,7 @@ function localView(fresh){
    <div class="panel"><h3>اللاعبين (${L.players.length})</h3><div class="stack" style="gap:8px">${L.players.map(p=>`<div class="lrow">${av(p,'s')}<span class="nm">${esc(p.name)}</span><button class="x" data-del="${esc(p.id)}" aria-label="احذف">×</button></div>`).join('')||'<p class="center" style="opacity:.8">أضف 3 لاعبين على الأقل</p>'}</div></div>
    <div class="card stack" style="padding:14px"><div class="lbl" style="margin:0">عدد البقر للفوز</div><div class="seg" id="tg">${[5,8,10].map(v=>`<button data-v="${v}" class="${L.target===v?'on':''}">${v}</button>`).join('')}</div></div>
    <button class="btn" id="ls" ${L.players.length<3?'disabled':''}>ابدأ</button>
-   <div class="center"><button class="link" id="back">رجوع</button></div></div>`;
+   <button class="btn w sm back" id="back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>رجوع</button></div>`;
   bindTop();
   $('#lf').onsubmit=e=>{e.preventDefault();const v=clip($('#ln').value,16);if(!v)return;const used=L.players.map(p=>p.c);let c=0;while(used.includes(c)&&c<COLORS.length)c++;L.players.push({id:rid(6),name:v,c:c%COLORS.length,cows:0});saveL();render(true);setTimeout(()=>$('#ln')&&$('#ln').focus(),30)};
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{L.players=L.players.filter(p=>p.id!==b.dataset.del);saveL();render(true)});
