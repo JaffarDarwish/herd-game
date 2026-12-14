@@ -2,9 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="lz-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Lalezar";font-display:swap;src:url(lz-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Lalezar";font-display:swap;src:url(lz-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+</style>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="theme-color" content="#8fd3ff">
-<title>عقلية القطيع</title>
+<title>عقلية القطيع · لمّة</title>
 <meta name="description" content="لعبة جماعية من الجوال: جاوب مثل الأغلبية واجمع البقر، وانتبه من البقرة الوردية.">
 <link rel="preload" href="bb-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="bb-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,7 +23,7 @@
 @font-face{font-family:"Baloo Bhaijaan 2";font-weight:700;font-display:swap;src:url(bb-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Baloo Bhaijaan 2";font-weight:800;font-display:swap;src:url(bb-arabic-800.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"Baloo Bhaijaan 2";font-weight:800;font-display:swap;src:url(bb-latin-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--sky:#8fd3ff;--sky2:#c4ecff;--grass:#3aa648;--grass2:#2b8a3e;--deep:#1f6b2e;--ink:#1d2a1f;--card:#fffdf6;--line:#1d2a1f;--sun:#ffd23f;--sun2:#f5b700;--pink:#ff4f9a;--pinkl:#ffd1e6;--mute:#5c6b5e;--r:22px;--sh:0 4px 0 var(--line)}
+:root{--sky:#8fd3ff;--sky2:#c4ecff;--grass:#3aa648;--grass2:#2b8a3e;--deep:#1f6b2e;--ink:#1a1033;--card:#fffdf6;--line:#1a1033;--sun:#ffd23f;--sun2:#f5b700;--pink:#ff4f9a;--pinkl:#ffd1e6;--mute:#5c6b5e;--r:22px;--sh:0 4px 0 var(--line)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--grass)}html,body{min-height:100%}
 body{margin:0;background:var(--grass);color:var(--ink);font:500 17px/1.5 "Baloo Bhaijaan 2",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
@@ -30,29 +38,29 @@ h1,h2,h3,p{margin:0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <symbol id="ch" viewBox="0 0 100 100">
-   <path d="M27 31C16 24 12 13 17 5c3 8 9 13 17 16z" fill="#f6e7c8" stroke="#1d2a1f" stroke-width="3.5" stroke-linejoin="round"/>
-   <path d="M73 31c11-7 15-18 10-26-3 8-9 13-17 16z" fill="#f6e7c8" stroke="#1d2a1f" stroke-width="3.5" stroke-linejoin="round"/>
-   <ellipse cx="13" cy="45" rx="13" ry="7.5" transform="rotate(-18 13 45)" fill="var(--cow,#fff)" stroke="#1d2a1f" stroke-width="3.5"/>
-   <ellipse cx="87" cy="45" rx="13" ry="7.5" transform="rotate(18 87 45)" fill="var(--cow,#fff)" stroke="#1d2a1f" stroke-width="3.5"/>
-   <path d="M25 31Q50 17 75 31q9 19 3 37H22q-6-18 3-37z" fill="var(--cow,#fff)" stroke="#1d2a1f" stroke-width="3.5" stroke-linejoin="round"/>
+   <path d="M27 31C16 24 12 13 17 5c3 8 9 13 17 16z" fill="#f6e7c8" stroke="#1a1033" stroke-width="3.5" stroke-linejoin="round"/>
+   <path d="M73 31c11-7 15-18 10-26-3 8-9 13-17 16z" fill="#f6e7c8" stroke="#1a1033" stroke-width="3.5" stroke-linejoin="round"/>
+   <ellipse cx="13" cy="45" rx="13" ry="7.5" transform="rotate(-18 13 45)" fill="var(--cow,#fff)" stroke="#1a1033" stroke-width="3.5"/>
+   <ellipse cx="87" cy="45" rx="13" ry="7.5" transform="rotate(18 87 45)" fill="var(--cow,#fff)" stroke="#1a1033" stroke-width="3.5"/>
+   <path d="M25 31Q50 17 75 31q9 19 3 37H22q-6-18 3-37z" fill="var(--cow,#fff)" stroke="#1a1033" stroke-width="3.5" stroke-linejoin="round"/>
    <path d="M30 30q9-7 19-2 3 10-6 15-11 1-13-13z" fill="currentColor"/>
    <path d="M66 52q8-3 10 4-1 7-7 6-5-4-3-10z" fill="currentColor"/>
-   <circle cx="38" cy="47" r="5.5" fill="#1d2a1f"/><circle cx="62" cy="47" r="5.5" fill="#1d2a1f"/>
+   <circle cx="38" cy="47" r="5.5" fill="#1a1033"/><circle cx="62" cy="47" r="5.5" fill="#1a1033"/>
    <circle cx="39.8" cy="45.2" r="1.8" fill="#fff"/><circle cx="63.8" cy="45.2" r="1.8" fill="#fff"/>
-   <ellipse cx="50" cy="73" rx="27" ry="17" fill="var(--snout,#ffb3c9)" stroke="#1d2a1f" stroke-width="3.5"/>
-   <ellipse cx="41" cy="72" rx="4" ry="5.5" fill="#1d2a1f" opacity=".75"/><ellipse cx="59" cy="72" rx="4" ry="5.5" fill="#1d2a1f" opacity=".75"/>
+   <ellipse cx="50" cy="73" rx="27" ry="17" fill="var(--snout,#ffb3c9)" stroke="#1a1033" stroke-width="3.5"/>
+   <ellipse cx="41" cy="72" rx="4" ry="5.5" fill="#1a1033" opacity=".75"/><ellipse cx="59" cy="72" rx="4" ry="5.5" fill="#1a1033" opacity=".75"/>
   </symbol>
   <symbol id="cow" viewBox="0 0 150 110">
-   <path d="M28 52q-14 4-16 22" fill="none" stroke="#1d2a1f" stroke-width="3.5" stroke-linecap="round"/>
-   <path d="M9 72q3 8 6 3-1-6-6-3z" fill="#1d2a1f"/>
-   <rect x="34" y="70" width="11" height="32" rx="5" fill="var(--cow,#fff)" stroke="#1d2a1f" stroke-width="3.5"/>
-   <rect x="52" y="72" width="11" height="30" rx="5" fill="var(--cow,#fff)" stroke="#1d2a1f" stroke-width="3.5"/>
-   <rect x="80" y="72" width="11" height="30" rx="5" fill="var(--cow,#fff)" stroke="#1d2a1f" stroke-width="3.5"/>
-   <rect x="97" y="70" width="11" height="32" rx="5" fill="var(--cow,#fff)" stroke="#1d2a1f" stroke-width="3.5"/>
-   <path d="M34 98h11v4H34zM52 98h11v4H52zM80 98h11v4H80zM97 98h11v4H97z" fill="#1d2a1f"/>
-   <rect x="26" y="38" width="90" height="46" rx="23" fill="var(--cow,#fff)" stroke="#1d2a1f" stroke-width="3.5"/>
+   <path d="M28 52q-14 4-16 22" fill="none" stroke="#1a1033" stroke-width="3.5" stroke-linecap="round"/>
+   <path d="M9 72q3 8 6 3-1-6-6-3z" fill="#1a1033"/>
+   <rect x="34" y="70" width="11" height="32" rx="5" fill="var(--cow,#fff)" stroke="#1a1033" stroke-width="3.5"/>
+   <rect x="52" y="72" width="11" height="30" rx="5" fill="var(--cow,#fff)" stroke="#1a1033" stroke-width="3.5"/>
+   <rect x="80" y="72" width="11" height="30" rx="5" fill="var(--cow,#fff)" stroke="#1a1033" stroke-width="3.5"/>
+   <rect x="97" y="70" width="11" height="32" rx="5" fill="var(--cow,#fff)" stroke="#1a1033" stroke-width="3.5"/>
+   <path d="M34 98h11v4H34zM52 98h11v4H52zM80 98h11v4H80zM97 98h11v4H97z" fill="#1a1033"/>
+   <rect x="26" y="38" width="90" height="46" rx="23" fill="var(--cow,#fff)" stroke="#1a1033" stroke-width="3.5"/>
    <path d="M45 40q16-3 18 10-4 14-18 10-9-8 0-20zM84 60q14-4 18 6-2 12-14 12-12-6-4-18z" fill="currentColor"/>
-   <path d="M64 84q4 8 10 0" fill="var(--snout,#ffb3c9)" stroke="#1d2a1f" stroke-width="3"/>
+   <path d="M64 84q4 8 10 0" fill="var(--snout,#ffb3c9)" stroke="#1a1033" stroke-width="3"/>
    <use href="#ch" x="92" y="6" width="56" height="56"/>
   </symbol>
  </defs>
@@ -126,7 +134,7 @@ h1,h2,h3,p{margin:0}
 .av.s{width:40px;height:40px;border-width:2.5px}
 .av .ok{position:absolute;bottom:-6px;inset-inline-end:-6px;width:24px;height:24px;border-radius:50%;background:#2fbf4a;border:2.5px solid var(--line);display:grid;place-items:center;animation:pop .3s both}
 .av .ok svg{width:14px;height:14px;margin:0}
-.av .pk{position:absolute;top:-10px;inset-inline-start:-12px;width:30px;height:30px;--cow:#ff8cc3;--snout:#fff0f6;color:#e0428a;filter:drop-shadow(0 2px 0 #1d2a1f)}
+.av .pk{position:absolute;top:-10px;inset-inline-start:-12px;width:30px;height:30px;--cow:#ff8cc3;--snout:#fff0f6;color:#e0428a;filter:drop-shadow(0 2px 0 #1a1033)}
 .qcard{background:#fff;border:3px solid var(--line);border-radius:26px;box-shadow:0 7px 0 var(--line);padding:22px 18px 20px;text-align:center;position:relative;animation:pop .4s both}
 .qcard .rn{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;border:3px solid var(--line);border-radius:99px;padding:0 14px;font-weight:800;font-size:15px;white-space:nowrap}
 .qcard h2{font-size:clamp(28px,8.5vw,40px);line-height:1.2;font-weight:800;margin-top:8px}
@@ -217,6 +225,22 @@ h1,h2,h3,p{margin:0}
  body[data-v=game-lobby] .wrap>.stack>:nth-child(3){grid-column:1;grid-row:2}
  body:not([data-v=home]) .qcard h2{font-size:44px}
 }
+</style>
+<style>
+/* لمّة identity v2 */
+:root{--ink:#1a1033;--line:#1a1033;--sun:#ffd23f;--pink:#ff4f9a;--disp:"Lalezar","Baloo Bhaijaan 2",system-ui,sans-serif}
+.hero h1,.win h2,.qcard h2,.word b,.big b,.reveal b,.impr b,.code span,.grp .hd b{font-family:var(--disp);font-weight:400}
+.hero h1{color:var(--sun);-webkit-text-stroke:9px var(--line);paint-order:stroke fill;text-shadow:-1px 2px 0 var(--line),-2px 4px 0 var(--line),-3px 6px 0 var(--line),-4px 8px 0 var(--line),-5px 10px 0 var(--line);top:calc(70px + env(safe-area-inset-top))}
+.hero p{top:calc(148px + env(safe-area-inset-top))}
+.hero .hlogo{position:absolute;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) rotate(-2deg);height:50px;width:auto;filter:drop-shadow(0 3px 0 rgba(26,16,51,.35))}
+.win h2{color:var(--sun);-webkit-text-stroke:8px var(--line);paint-order:stroke fill;text-shadow:-2px 4px 0 var(--line),-4px 8px 0 var(--line)}
+.top .brand{gap:8px;color:#fff;text-decoration:none}
+.top .brand img{height:36px;width:auto;flex:none;transform:rotate(-2deg)}
+.top .brand span{font-family:var(--disp);font-weight:400;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 0 var(--line)}
+@media(max-width:400px){body:not([data-v=home]) .top .brand span{display:none}}
+.btn{font-family:var(--disp);font-weight:400;letter-spacing:.2px}
+.btn.sm{font-size:18px}
+@media (min-width:900px){body[data-v=home] .hero .hlogo{height:72px;top:34px}body[data-v=home] .hero h1{top:118px}body[data-v=home] .hero p{top:226px}}
 </style>
 <div class="wrap" id="app">
  <div class="hero">
@@ -442,19 +466,19 @@ const av=(p,cls='')=>`<div class="av ${cls}" style="--c:${COLORS[(p?.c||0)%COLOR
 const pinkBadge=`<svg class="pk" viewBox="0 0 100 100"><use href="#ch"/></svg>`;
 const ICON={
  check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- menu:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.4" fill="#1d2a1f"/><circle cx="12" cy="12" r="2.4" fill="#1d2a1f"/><circle cx="19" cy="12" r="2.4" fill="#1d2a1f"/></svg>',
- snd:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1d2a1f"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#1d2a1f" stroke-width="2.2" stroke-linecap="round"/></svg>',
- mute:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1d2a1f"/><path d="M16 9l5 6M21 9l-5 6" stroke="#1d2a1f" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ menu:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.4" fill="#1a1033"/><circle cx="12" cy="12" r="2.4" fill="#1a1033"/><circle cx="19" cy="12" r="2.4" fill="#1a1033"/></svg>',
+ snd:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1a1033"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#1a1033" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ mute:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1a1033"/><path d="M16 9l5 6M21 9l-5 6" stroke="#1a1033" stroke-width="2.4" stroke-linecap="round"/></svg>',
  share:'<svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z" fill="#25d366" stroke="#1d2a1f" stroke-width="1.6"/><path d="M8.5 7.5c.3-.6.6-.6 1-.6l.7.1 1 2.3c.1.3 0 .5-.2.8l-.5.6c.6 1.2 1.6 2.2 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l2.2 1c.2.4.1 1.2-.3 1.7-.5.5-1.4.9-2.4.7-2.9-.6-5.5-3.2-6.2-6.1-.2-.9.1-1.9.4-2.6z" fill="#fff"/></svg>',
+ wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z" fill="#25d366" stroke="#1a1033" stroke-width="1.6"/><path d="M8.5 7.5c.3-.6.6-.6 1-.6l.7.1 1 2.3c.1.3 0 .5-.2.8l-.5.6c.6 1.2 1.6 2.2 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l2.2 1c.2.4.1 1.2-.3 1.7-.5.5-1.4.9-2.4.7-2.9-.6-5.5-3.2-6.2-6.1-.2-.9.1-1.9.4-2.6z" fill="#fff"/></svg>',
 };
 function scene(){return `<svg class="scene" viewBox="0 0 400 380" preserveAspectRatio="xMidYMax slice">
  <rect width="400" height="380" fill="#8fd3ff"/>
- <circle cx="345" cy="175" r="34" fill="#ffd23f" stroke="#1d2a1f" stroke-width="4"/>
- <g fill="#fff" stroke="#1d2a1f" stroke-width="3.5"><path d="M30 185q0-20 22-20 8-16 28-10 18-4 22 14 18 2 16 16z"/><path d="M230 170q0-14 16-14 6-12 20-7 13-3 16 10 13 1 11 11z"/></g>
- <path d="M-10 250Q90 190 200 230T410 215V380H-10z" fill="#4fbf5c" stroke="#1d2a1f" stroke-width="4"/>
- <path d="M-10 300Q120 255 230 290T410 280V380H-10z" fill="#3aa648" stroke="#1d2a1f" stroke-width="4"/>
- <g stroke="#1d2a1f" stroke-width="3.5" fill="#f6e7c8"><rect x="300" y="222" width="9" height="46" rx="2"/><rect x="340" y="216" width="9" height="46" rx="2"/><rect x="380" y="210" width="9" height="46" rx="2"/><path d="M296 236l100-12v9l-100 12zM296 252l100-12v9l-100 12z"/></g>
+ <circle cx="345" cy="175" r="34" fill="#ffd23f" stroke="#1a1033" stroke-width="4"/>
+ <g fill="#fff" stroke="#1a1033" stroke-width="3.5"><path d="M30 185q0-20 22-20 8-16 28-10 18-4 22 14 18 2 16 16z"/><path d="M230 170q0-14 16-14 6-12 20-7 13-3 16 10 13 1 11 11z"/></g>
+ <path d="M-10 250Q90 190 200 230T410 215V380H-10z" fill="#4fbf5c" stroke="#1a1033" stroke-width="4"/>
+ <path d="M-10 300Q120 255 230 290T410 280V380H-10z" fill="#3aa648" stroke="#1a1033" stroke-width="4"/>
+ <g stroke="#1a1033" stroke-width="3.5" fill="#f6e7c8"><rect x="300" y="222" width="9" height="46" rx="2"/><rect x="340" y="216" width="9" height="46" rx="2"/><rect x="380" y="210" width="9" height="46" rx="2"/><path d="M296 236l100-12v9l-100 12zM296 252l100-12v9l-100 12z"/></g>
  <g class="bob"><use href="#cow" x="18" y="228" width="130" height="95"/></g>
  <g class="bob2"><use href="#cow" x="120" y="246" width="130" height="95"/></g>
  <g class="bob"><use href="#cow" x="60" y="276" width="140" height="102"/></g>
@@ -665,7 +689,7 @@ function localApply(){const prev=L.pink;for(const id of L.mark.herd){const p=L.p
 /* ---------- rendering ---------- */
 function topbar(extra){
  const code=sess?.code;
- return `<div class="top"><a class="brand" href="./" style="text-decoration:none"><svg viewBox="0 0 100 100"><use href="#ch"/></svg>عقلية القطيع</a>
+ return `<div class="top"><a class="brand" href="./" aria-label="كل ألعاب لمّة"><img src="lamma-sticker.svg" alt="لمّة"><span>عقلية القطيع</span></a>
  ${code?`<span class="chip"><span class="dot ${net==='on'?'':'off'}"></span>غرفة ${esc(code)}</span>`:''}${extra||''}
  <button class="ib" id="snd" aria-label="الصوت">${muted?ICON.mute:ICON.snd}</button>
  <button class="ib" id="menu" aria-label="القائمة">${ICON.menu}</button></div>`;
@@ -686,7 +710,7 @@ function render(force){
 
 function home(){
  const hasL=L&&L.players&&L.players.length&&L.phase!=='setup';
- app.innerHTML=`<div class="hero">${scene()}<h1>عقلية القطيع</h1><p>جاوب مثل الأغلبية… ولا تصير البقرة الوردية</p></div>
+ app.innerHTML=`<div class="hero">${scene()}<img class="hlogo" src="lamma-sticker.svg" alt="لمّة"><h1>عقلية القطيع</h1><p>جاوب مثل الأغلبية… ولا تصير البقرة الوردية</p></div>
  <div class="home stack fade">
   <div><div class="lbl" style="color:#fff">اسمك</div><input class="inp" id="nm" maxlength="16" placeholder="اكتب اسمك" value="${esc(me.name)}" autocomplete="off" enterkeyhint="done"></div>
   <button class="btn" id="create">${cowHead()}سوِّ غرفة جديدة</button>
@@ -844,7 +868,7 @@ function resultView(fresh){
  if(isHost())$('#nx').onclick=nextQ;
 }
 function confetti(){const c=document.createElement('div');c.className='conf';const cols=['#ffd23f','#ff4f9a','#7cc6ff','#7be08a','#fff'];c.innerHTML=Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*1.5}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),7000)}
-function winHTML(w,players,pink,target){return `<div class="win stack fade"><svg class="big" viewBox="0 0 150 110" style="--cow:${'#fff'}"><use href="#cow"/><path d="M118 8l6 10 8-12 6 12 8-10-3 22h-22z" fill="#ffd23f" stroke="#1d2a1f" stroke-width="3" stroke-linejoin="round"/></svg>
+function winHTML(w,players,pink,target){return `<div class="win stack fade"><svg class="big" viewBox="0 0 150 110" style="--cow:${'#fff'}"><use href="#cow"/><path d="M118 8l6 10 8-12 6 12 8-10-3 22h-22z" fill="#ffd23f" stroke="#1a1033" stroke-width="3" stroke-linejoin="round"/></svg>
  <p style="font-weight:800;font-size:20px">الفايز</p><h2>${esc(w?w.name:'؟')}</h2><p style="font-weight:700">جمع ${w?w.cows:''} بقرات وطلع أذكى واحد في القطيع</p></div>
  <div class="panel"><h3>الترتيب النهائي</h3><div class="board">${boardHTML(players,pink,null,target,me.id)}</div></div>`}
 function winView(fresh){
